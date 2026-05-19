@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>TAREAS Y FECHAS</title>
+</head>
+<body class="container w-4/5 mx-auto  bg-linear-to-r from-cyan-200  to-cyan-50  " >
+
+    <header class=" bg-[length:100%_100%] mb-8 border-dashed border-3 border-cyan-900 rounded-3xl mt-1  overflow-hidden   bg-[url(imagenes/retulo.png)] bg-center bg-no-repeat flex items-center justify-center 
+    
+       min-h-[90px]  min-h-[80px] py-4 px-4 sm:border-8 bg-[length:100%_100%]  sm:pr-16 md:py-9 lg:w-full md:justify-start md:pl-36 md:border-[15px]   lg:min-h-[150px]  
+
+            overflow-hidden lg:rounded-[60px] lg:min-h-[200px] lg:py-24 lg:w-[98%] lg:max-w-[1800px] 2xl:pl-44 "
+      >
+
+        
+        <h1 class="  text-center  text-cyan-900  font-black text-xl sm:text-xl md:text-4xl  md:pl-20 lg:text-5xl xl:text-7xl xl:pl-44  2xl:text-8xl 2xl:pl-52"
+        
+        >TAREAS</h1>
+
+
+
+    </header>
+
+
+    <main class=""  >
+
+        <details class="mb-20 ml-5">
+            <summary class=" bg-linear-to-r from-cyan-400  to-cyan-200  text-cyan-700 font-black rounded-2xl pt-1  text-xs sm:text-sm  md:text-sm lg:pt-5 pb-3 lg:text-xl ">Ejercicio 6.3.Tareas </summary>
+
+            <p class="ml-2">
+                Cambiar el array <code> tareas</code>  para que sea un array de objetos que guarde, además de la<code> tarea, su</code> importancia</code> (urgente, alta, media, baja)y la</code> fechaTope para 
+                realizarla.</p>
+               <p> Preguntar la <code>  importancia</code>  de la tarea con un control <code>select</code>
+                 <select>
+                    <option>Urgente</option>
+                    <option>Alta</option>
+                    <option>Media</option>
+                    <option>Baja</option>
+                </select>
+                y su <code>fechaTope</code> con un control de tipo <code>date</code> <input type="date" >.</p>
+                
+            </p>   
+
+
+        </details>
+
+
+       <hr>
+
+        <p>Para buscar en un array de objetos en JavaScript, los métodos principales son <code>find</code>, <code>filter</code> y <code>findIndex</code>.</p>
+        <ol> 
+        <li><code>find()</code>: Retorna el primer objeto que cumple con la condición especificada, o undefined si no se encuentra ninguno.  Es ideal cuando solo necesitas un objeto único. Ejemplo: <code>const persona = personas.find(p => p.nombre === 'Pepito');</code></li>
+        <li><code>filter()</code>: Retorna un nuevo array con todos los objetos que cumplen la condición.  Úsalo cuando esperes múltiples resultados. Ejemplo: 
+        <code>const tareasUrgentes = tareas.filter(t => t.importancia === 'Urgente');</code></li>
+        <li><code>findIndex()</code>: Similar a <code>find</code>, pero retorna el índice (posición) del primer objeto que cumple la condición, o -1 si no existe. Ejemplo: <code>const indice = personas.findIndex(p => p.nombre === 'Pepito');</code></li>
+        </ol>
+
+
+            <div class="   w-full    w-full text-green-800 font-bold text-sm ">
+
+
+                <label class="mb-3 ">Grado de la tarea:</label>
+
+                <select class="mb-28 " id="grado" name="tarea">
+
+
+
+                    <option value="urgente">Urgente</option>
+                     <option value="alta">Alta</option>
+                     <option value="media">Media</option>
+                     <option value="baja">Baja</option>
+
+
+                </select>
+
+                <input type="date"  id="fecha">
+
+                </div>
+
+                <div class="flex flex-row gap-2 text-green-800 font-bold text-sm ">
+
+                    <button class="  fond bold sm:px-1 md:px-3 md:text-sm lg:px-5 xl:px-10 xl:text-md 2xl:px-12 2xl:text-xl  border-solid border-cyan-900 rounded-3xl border-2 cursor-pointer transition-all duration-500 ease-in-out   bg-linear-to-r from-cyan-400  to-cyan-200   hover:bg-linear-to-r hover:from-blue-500  hover:to-cyan-200 "
+
+                    type="button" onclick="añadirtarea()">añadir tarea</button> 
+
+
+                    <button class="  fond bold sm:px-1 md:px-3 md:text-sm lg:px-5 xl:px-10 xl:text-md 2xl:px-12 2xl:text-xl border-solid border-cyan-900 rounded-3xl border-2 cursor-pointer  transition-all duration-500 ease-in-out   bg-linear-to-r from-cyan-400  to-cyan-200   hover:bg-linear-to-r hover:from-blue-500  hover:to-cyan-200 "
+
+                    type="button" onclick="mostrartodaslastareas()">mostrar todas las tareas</button> 
+
+
+                    <button class=" fond bold sm:px-1 md:px-3 md:text-sm lg:px-5 xl:px-10 xl:text-md 2xl:px-12 2xl:text-xl border-solid border-cyan-900 rounded-3xl border-2 cursor-pointer transition-all duration-500 ease-in-out   bg-linear-to-r from-cyan-400  to-cyan-200   hover:bg-linear-to-r hover:from-blue-500  hover:to-cyan-200 "
+
+                    type="button" onclick="eliminartarea()"> eliminar tarea</button> 
+
+                    <button class=" font-bold sm:px-1  md:px-3 md:text-sm lg:px-5 xl:px-10 xl:text-md 2xl:px-12 2xl:text-xl border-solid border-cyan-900 rounded-3xl border-2 cursor-pointer transition-all duration-500 ease-in-out   bg-linear-to-r from-cyan-400  to-cyan-200   hover:bg-linear-to-r hover:from-blue-500  hover:to-cyan-200 "
+
+                    type="button" onclick="salirdelaaplicacion()">salir de la aplicación</button> 
+
+                    </div>
+                    
+
+                    <p class="text-center text-green-600 font-bold text xl mt-16 lg:text-2xl   xl:text-2xl  2xl:text-4xl " id="resultado"></p>
+        
+                 </div>
+
+    </main>
+
+    <footer ></footer>
+     
+<script src="js/tareas.js"></script>
+     
+</body>
+</html>
